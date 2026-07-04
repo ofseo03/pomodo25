@@ -1,0 +1,5 @@
+# Netlify 배포 설정
+# index.html이 저장소 루트가 아닌 focuspeak/ 폴더에 있으므로
+# publish 디렉터리를 명시해야 Page Not Found가 발생하지 않는다.
+[build]
+  publish = "focuspeak"
