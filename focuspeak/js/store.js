@@ -7,7 +7,13 @@ const KEYS = {
   mountain: `${PREFIX}mountain`,
   stickers: `${PREFIX}stickers`,
   theme: `${PREFIX}theme`,
+  coach: `${PREFIX}coach`,
+  retrospectives: `${PREFIX}retrospectives`,
+  reviewNotes: `${PREFIX}reviewNotes`,
 };
+
+// sessionLog에 남기는 항목 수 상한 (무한정 커지는 것을 방지)
+const SESSION_LOG_LIMIT = 300;
 
 export const DEFAULT_SETTINGS = {
   focusMin: 25,
@@ -22,6 +28,7 @@ const DEFAULT_STATS = {
   streakCount: 0,
   lastStudyDate: null, // 'YYYY-MM-DD'
   focusSinceLongBreak: 0, // 4회마다 긴 휴식 판단용 카운터
+  sessionLog: [],      // AI 집중 분석용: 완료/중도포기 이벤트 로그 (최근 SESSION_LOG_LIMIT개)
 };
 
 const DEFAULT_MOUNTAIN = {
@@ -90,8 +97,15 @@ function isYesterday(dateKeyStr, refDate) {
   return dateKeyStr === todayKey(y);
 }
 
-// 집중 세션 1회 완료 기록. 반환값에 업데이트된 stats를 담는다.
-export function recordFocusCompletion(minutes, now = new Date()) {
+function pushSessionLog(stats, entry) {
+  stats.sessionLog.push(entry);
+  if (stats.sessionLog.length > SESSION_LOG_LIMIT) {
+    stats.sessionLog = stats.sessionLog.slice(-SESSION_LOG_LIMIT);
+  }
+}
+
+// 집중 세션 1회 완료 기록. meta: { subject, type } (AI 코치 미션 선택 시에만 채워짐)
+export function recordFocusCompletion(minutes, meta = {}, now = new Date()) {
   const stats = getStats();
   const key = todayKey(now);
 
@@ -112,6 +126,28 @@ export function recordFocusCompletion(minutes, now = new Date()) {
     stats.lastStudyDate = key;
   }
 
+  pushSessionLog(stats, {
+    date: key,
+    hour: now.getHours(),
+    subject: meta.subject || '일반',
+    type: meta.type || null,
+    outcome: 'completed',
+  });
+
+  saveStats(stats);
+  return stats;
+}
+
+// 집중 세션 중도 포기(리셋/건너뛰기) 기록. AI 집중 패턴 분석에서 사용한다.
+export function recordAbandonedFocus(meta = {}, now = new Date()) {
+  const stats = getStats();
+  pushSessionLog(stats, {
+    date: todayKey(now),
+    hour: now.getHours(),
+    subject: meta.subject || '일반',
+    type: meta.type || null,
+    outcome: 'abandoned',
+  });
   saveStats(stats);
   return stats;
 }
@@ -209,4 +245,42 @@ export function addSticker(sticker) {
   list.push({ ...sticker, earnedAt: new Date().toISOString() });
   saveStickers(list);
   return list;
+}
+
+// ---------- AI 학습 코치: 오늘의 계획 ----------
+const DEFAULT_COACH = {
+  plan: null,              // { date, goal, subject, summary, sessions: [...] }
+  selectedSessionIndex: null,
+};
+
+export function getCoachState() {
+  return readJSON(KEYS.coach, DEFAULT_COACH);
+}
+
+export function saveCoachState(state) {
+  writeJSON(KEYS.coach, state);
+  return state;
+}
+
+// ---------- AI 학습 코치: 세션 회고 ----------
+export function getRetrospectives() {
+  return readJSON(KEYS.retrospectives, { items: [] }).items;
+}
+
+export function addRetrospective(entry) {
+  const list = getRetrospectives();
+  const withId = { id: `retro-${Date.now()}`, createdAt: new Date().toISOString(), ...entry };
+  list.unshift(withId);
+  writeJSON(KEYS.retrospectives, { items: list });
+  return withId;
+}
+
+// ---------- 오답노트 / 복습 ----------
+export function getReviewNotes() {
+  return readJSON(KEYS.reviewNotes, { items: [] }).items;
+}
+
+export function saveReviewNotes(items) {
+  writeJSON(KEYS.reviewNotes, { items });
+  return items;
 }

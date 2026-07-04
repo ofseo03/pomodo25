@@ -3,6 +3,7 @@ import {
   getSettings,
   getStats,
   recordFocusCompletion,
+  recordAbandonedFocus,
   consumeLongBreakCycle,
   resetLongBreakCounter,
 } from './store.js';
@@ -69,9 +70,13 @@ export class TimerController {
 
   // 리셋: 진행 중이던 세션은 미완료 처리된다.
   reset() {
+    const wasActive = this.isRunning;
     this.worker.postMessage({ cmd: 'reset' });
     this.isRunning = false;
     this.isPaused = false;
+    if (wasActive && this.mode === MODES.FOCUS) {
+      recordAbandonedFocus(this.callbacks.getSessionMeta?.() ?? {});
+    }
     this.durationMs = this.getDurationForMode(this.mode);
     this.remainingMs = this.durationMs;
     this.callbacks.onTick?.(this.remainingMs, this.durationMs, this.mode);
@@ -80,9 +85,13 @@ export class TimerController {
 
   // 건너뛰기: 완료로 집계하지 않고 다음 모드로 즉시 전환한다.
   skip() {
+    const wasActive = this.isRunning;
     this.worker.postMessage({ cmd: 'reset' });
     this.isRunning = false;
     this.isPaused = false;
+    if (wasActive && this.mode === MODES.FOCUS) {
+      recordAbandonedFocus(this.callbacks.getSessionMeta?.() ?? {});
+    }
     this.advanceMode(false);
   }
 
@@ -96,7 +105,7 @@ export class TimerController {
       const completedMode = this.mode;
       if (completedMode === MODES.FOCUS) {
         const minutes = this.durationMs / 60000;
-        recordFocusCompletion(minutes);
+        recordFocusCompletion(minutes, this.callbacks.getSessionMeta?.() ?? {});
         this.callbacks.onFocusCompleted?.();
       }
       this.callbacks.onSessionComplete?.(completedMode);

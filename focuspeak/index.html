@@ -24,6 +24,12 @@
       <!-- 타이머 화면 -->
       <section id="view-timer" class="view" data-view="timer" aria-labelledby="timer-heading">
         <h2 id="timer-heading" class="sr-only">타이머</h2>
+
+        <div id="review-teaser" class="review-teaser hidden">
+          <p>📌 오늘 복습할 항목이 <strong id="review-teaser-count">0</strong>개 있어요</p>
+          <button id="btn-goto-review" class="btn btn-ghost" type="button">복습하러 가기</button>
+        </div>
+
         <div class="timer-card">
           <p id="mode-label" class="mode-label">집중 시간</p>
           <div class="ring-wrap">
@@ -45,6 +51,77 @@
             <button id="btn-skip" class="btn btn-ghost" type="button">건너뛰기</button>
           </div>
           <p class="hint">스페이스바로 시작/일시정지</p>
+        </div>
+
+        <div id="mission-card" class="mission-card hidden">
+          <p class="mission-label">🧭 이번 세션 미션</p>
+          <p id="mission-title" class="mission-title"></p>
+          <p id="mission-goal" class="mission-line"></p>
+          <p id="mission-checkpoint" class="mission-line"></p>
+          <button id="btn-change-mission" class="btn btn-ghost btn-small" type="button">다른 세션 선택</button>
+        </div>
+      </section>
+
+      <!-- AI 학습 코치 화면 -->
+      <section id="view-coach" class="view hidden" data-view="coach" aria-labelledby="coach-heading">
+        <h2 id="coach-heading" class="section-title">AI 학습 코치</h2>
+
+        <div class="coach-card">
+          <h3 class="sticker-heading">오늘의 학습 계획 만들기</h3>
+          <div class="field-group">
+            <label for="coach-goal">학습 목표</label>
+            <input id="coach-goal" type="text" placeholder="예: 정보처리기사 3주 완성" />
+          </div>
+          <div class="field-group">
+            <label for="coach-subject">과목/주제</label>
+            <input id="coach-subject" type="text" placeholder="예: 확률과 통계" />
+          </div>
+          <div class="field-group">
+            <label for="coach-minutes">오늘 가능한 시간 (분)</label>
+            <input id="coach-minutes" type="number" min="10" max="600" value="50" />
+          </div>
+          <div class="field-group">
+            <label for="coach-difficulty">현재 난이도</label>
+            <select id="coach-difficulty">
+              <option value="easy">쉬움</option>
+              <option value="normal" selected>보통</option>
+              <option value="hard">어려움</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="coach-style">원하는 학습 방식</label>
+            <select id="coach-style">
+              <option value="concept">개념</option>
+              <option value="practice">문제풀이</option>
+              <option value="memorize">암기</option>
+              <option value="review">오답정리</option>
+              <option value="mixed" selected>혼합</option>
+            </select>
+          </div>
+          <button id="btn-generate-plan" class="btn btn-primary" type="button">AI 계획 생성</button>
+          <p id="coach-plan-summary" class="coach-summary"></p>
+          <div id="coach-session-list" class="coach-session-list"></div>
+        </div>
+
+        <div class="coach-card">
+          <h3 class="sticker-heading">오늘의 복습</h3>
+          <div id="review-today-list" class="review-list">
+            <p class="empty-hint">오늘 복습할 항목이 없어요.</p>
+          </div>
+        </div>
+
+        <div class="coach-card">
+          <h3 class="sticker-heading">오답노트</h3>
+          <div id="wrongnote-list" class="review-list">
+            <p class="empty-hint">아직 오답노트가 비어 있어요.</p>
+          </div>
+        </div>
+
+        <div class="coach-card">
+          <h3 class="sticker-heading">최근 회고</h3>
+          <div id="retro-list" class="retro-list">
+            <p class="empty-hint">세션을 마치면 회고가 이곳에 쌓여요.</p>
+          </div>
         </div>
       </section>
 
@@ -88,6 +165,12 @@
           </div>
         </div>
 
+        <div class="stats-card" id="pattern-card">
+          <h3 class="sticker-heading">🧠 AI 집중 분석</h3>
+          <p id="pattern-text" class="pattern-text">데이터를 분석하려면 뽀모도로를 몇 번 더 완료해보세요.</p>
+          <button id="btn-refresh-pattern" class="btn btn-ghost btn-small" type="button">분석 새로고침</button>
+        </div>
+
         <div class="sticker-book">
           <h3 class="sticker-heading">스티커 도감</h3>
           <div id="sticker-grid" class="sticker-grid"></div>
@@ -122,11 +205,14 @@
       <button class="tab-btn active" data-target="timer" type="button" aria-current="page">
         <span aria-hidden="true">⏱️</span><span>타이머</span>
       </button>
+      <button class="tab-btn" data-target="coach" type="button">
+        <span aria-hidden="true">🧭</span><span>코치</span>
+      </button>
       <button class="tab-btn" data-target="mountain" type="button">
         <span aria-hidden="true">⛰️</span><span>산</span>
       </button>
       <button class="tab-btn" data-target="stats" type="button">
-        <span aria-hidden="true">🏅</span><span>도감·통계</span>
+        <span aria-hidden="true">🏅</span><span>기록</span>
       </button>
     </nav>
   </div>

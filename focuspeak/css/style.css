@@ -429,6 +429,329 @@ button {
   font-family: 'IBM Plex Mono', monospace;
 }
 
+/* ---------- 오늘의 복습 배너 / 미션 카드 ---------- */
+.review-teaser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: color-mix(in srgb, var(--accent-break) 16%, var(--card));
+  border: 1px solid var(--accent-break);
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+}
+
+.review-teaser p {
+  margin: 0;
+}
+
+.mission-card {
+  margin-top: 16px;
+  background: color-mix(in srgb, var(--accent-focus) 14%, var(--card));
+  border: 1px solid var(--accent-focus);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.mission-label {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--accent-focus);
+  font-size: 0.85rem;
+}
+
+.mission-title {
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.mission-line {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+/* ---------- AI 학습 코치 ---------- */
+.coach-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 24px var(--shadow);
+  margin-bottom: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field-group label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.coach-summary {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 14px 0 10px;
+}
+
+.coach-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.session-item {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: left;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  width: 100%;
+}
+
+.session-item.selected {
+  border-color: var(--accent-focus);
+  background: color-mix(in srgb, var(--accent-focus) 14%, var(--bg));
+}
+
+.session-item.completed {
+  opacity: 0.6;
+}
+
+.session-item-title {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.session-item-meta {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin: 0;
+}
+
+.empty-hint {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.review-list,
+.retro-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-item,
+.retro-item {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: var(--bg);
+}
+
+.review-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.review-badge {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ring-track);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.review-badge.due {
+  background: var(--accent-warn);
+  color: #2a1410;
+}
+
+.review-question {
+  font-weight: 600;
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+}
+
+.review-meta {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin: 0 0 8px;
+}
+
+.retro-item-title {
+  font-weight: 600;
+  margin: 0 0 4px;
+  font-size: 0.88rem;
+}
+
+.retro-item-line {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin: 0 0 3px;
+  line-height: 1.4;
+}
+
+.pattern-text {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+/* ---------- 회고/퀴즈 모달 ---------- */
+.modal-wide {
+  max-width: 420px;
+  text-align: left;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.field-label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin: 10px 0 6px;
+}
+
+.modal-wide textarea,
+.modal-wide input[type='text'] {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.score-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.score-btn {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.score-btn.selected {
+  border-color: var(--accent-focus);
+  background: color-mix(in srgb, var(--accent-focus) 24%, var(--bg));
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.quiz-item {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.quiz-question {
+  font-weight: 600;
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-option {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.quiz-option.correct {
+  border-color: var(--accent-focus);
+  background: color-mix(in srgb, var(--accent-focus) 26%, var(--bg));
+}
+
+.quiz-option.incorrect {
+  border-color: var(--accent-warn);
+  background: color-mix(in srgb, var(--accent-warn) 26%, var(--bg));
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-explanation {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.quiz-short-row {
+  display: flex;
+  gap: 8px;
+}
+
+.quiz-short-row input {
+  flex: 1;
+}
+
 /* ---------- 탭바 ---------- */
 .tabbar {
   position: fixed;
@@ -529,7 +852,8 @@ button {
     display: block !important;
   }
 
-  #view-stats:not(.hidden) {
+  #view-stats:not(.hidden),
+  #view-coach:not(.hidden) {
     grid-column: 1 / -1;
   }
 
