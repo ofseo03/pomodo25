@@ -1,0 +1,545 @@
+/* FocusPeak — 밤 산장의 책상 컨셉 스타일 */
+
+:root {
+  --bg: #151a22;
+  --card: #1e2530;
+  --text: #d7dde6;
+  --text-muted: #9aa5b3;
+  --accent-focus: #7fb4a2;
+  --accent-break: #8fa8d9;
+  --accent-warn: #d98f7f;
+  --ring-track: #2a3240;
+  --border: #2a3240;
+  --shadow: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f5f3ee;
+  --card: #ffffff;
+  --text: #2b3440;
+  --text-muted: #6b7480;
+  --accent-focus: #5f9683;
+  --accent-break: #6f89bd;
+  --accent-warn: #c07a68;
+  --ring-track: #e6e2d8;
+  --border: #e2ded3;
+  --shadow: rgba(43, 52, 64, 0.12);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: background-color 600ms ease, color 600ms ease;
+  min-height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 76px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 8px;
+}
+
+.brand {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.icon-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.app-main {
+  flex: 1;
+  padding: 12px 20px 20px;
+}
+
+.view.hidden {
+  display: none;
+}
+
+.section-title {
+  font-size: 1.05rem;
+  margin: 4px 0 16px;
+}
+
+/* ---------- 타이머 ---------- */
+.timer-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 24px var(--shadow);
+  transition: background-color 600ms ease;
+}
+
+.mode-label {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0 0 20px;
+  color: var(--accent-focus);
+}
+
+.app[data-mode='short'] .mode-label,
+.app[data-mode='long'] .mode-label {
+  color: var(--accent-break);
+}
+
+.ring-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.ring {
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--ring-track);
+  stroke-width: 12;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--accent-focus);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 200ms linear, stroke 600ms ease;
+}
+
+.app[data-mode='short'] .ring-progress,
+.app[data-mode='long'] .ring-progress {
+  stroke: var(--accent-break);
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.time-display {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 2.6rem;
+  font-weight: 600;
+}
+
+.cycle-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.btn {
+  border-radius: 14px;
+  border: 1px solid transparent;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 200ms ease, opacity 200ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent-focus);
+  color: #0e1410;
+  padding: 16px 40px;
+  font-size: 1.05rem;
+}
+
+.app[data-mode='short'] .btn-primary,
+.app[data-mode='long'] .btn-primary {
+  background: var(--accent-break);
+  color: #0e1420;
+}
+
+.btn-secondary {
+  background: var(--ring-track);
+  color: var(--text);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hint {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- 산 ---------- */
+.mountain-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.mountain-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.mountain-progress-text {
+  color: var(--text-muted);
+  margin: 0 0 12px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.mountain-svg {
+  width: 100%;
+  height: auto;
+}
+
+.mountain-shape {
+  fill: var(--ring-track);
+  stroke: var(--accent-focus);
+  stroke-width: 2;
+}
+
+.climber {
+  fill: var(--accent-warn);
+  transition: cx 800ms cubic-bezier(0.22, 1, 0.36, 1), cy 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mountain-meta {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- 통계 ---------- */
+.stats-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 24px var(--shadow);
+  margin-bottom: 20px;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.chart-wrap {
+  width: 100%;
+}
+
+.week-chart {
+  width: 100%;
+  height: auto;
+}
+
+.week-bar {
+  fill: var(--accent-focus);
+}
+
+.week-bar-label {
+  fill: var(--text-muted);
+  font-size: 8px;
+}
+
+.week-bar-value {
+  fill: var(--text);
+  font-size: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ---------- 스티커 도감 ---------- */
+.sticker-book {
+  margin-bottom: 20px;
+}
+
+.sticker-heading {
+  font-size: 0.95rem;
+  margin: 0 0 12px;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sticker {
+  border-radius: 16px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.sticker.earned {
+  background: color-mix(in srgb, var(--sticker-bg, var(--accent-focus)) 22%, var(--card));
+  border-color: var(--sticker-bg, var(--accent-focus));
+}
+
+.sticker.locked {
+  opacity: 0.55;
+}
+
+.sticker-emoji {
+  font-size: 1.6rem;
+}
+
+.sticker-name {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.sticker.earned .sticker-name {
+  color: var(--text);
+}
+
+/* ---------- 설정 ---------- */
+.settings-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 24px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settings-row label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.settings-row input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 8px 10px;
+  width: 140px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ---------- 탭바 ---------- */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  padding: 12px 0 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  color: var(--accent-focus);
+}
+
+/* ---------- 모달 ---------- */
+.modal-root.hidden {
+  display: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px 24px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 48px var(--shadow);
+}
+
+.modal-emoji {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.modal-body {
+  color: var(--text-muted);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+/* ---------- 접근성: 모션 최소화 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- 반응형: 데스크톱 2컬럼 ---------- */
+@media (min-width: 900px) {
+  .app {
+    max-width: 960px;
+    padding-bottom: 40px;
+  }
+
+  .app-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  #view-timer,
+  #view-mountain {
+    display: block !important;
+  }
+
+  #view-stats:not(.hidden) {
+    grid-column: 1 / -1;
+  }
+
+  .tabbar {
+    max-width: 960px;
+    justify-content: center;
+  }
+
+  .tabbar [data-target='timer'],
+  .tabbar [data-target='mountain'] {
+    flex: 0 0 140px;
+  }
+}

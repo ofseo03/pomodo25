@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FocusPeak — 집중 뽀모도로</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍅</text></svg>" />
+<meta name="description" content="뽀모도로 타이머로 공부하고, 산을 오르고, AI 스티커를 모으는 학습 동기부여 앱" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <h1 class="brand">🍅 FocusPeak</h1>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="다크모드 전환" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <!-- 타이머 화면 -->
+      <section id="view-timer" class="view" data-view="timer" aria-labelledby="timer-heading">
+        <h2 id="timer-heading" class="sr-only">타이머</h2>
+        <div class="timer-card">
+          <p id="mode-label" class="mode-label">집중 시간</p>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
+              <circle class="ring-bg" cx="110" cy="110" r="100" />
+              <circle id="ring-progress" class="ring-progress" cx="110" cy="110" r="100" />
+            </svg>
+            <div class="ring-center">
+              <span id="time-display" class="time-display" role="timer" aria-live="off">25:00</span>
+              <span id="cycle-label" class="cycle-label">세션 1 / 4</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="btn-start" class="btn btn-primary" type="button">시작</button>
+            <button id="btn-pause" class="btn btn-secondary hidden" type="button">일시정지</button>
+            <button id="btn-resume" class="btn btn-primary hidden" type="button">재개</button>
+            <button id="btn-reset" class="btn btn-ghost" type="button">리셋</button>
+            <button id="btn-skip" class="btn btn-ghost" type="button">건너뛰기</button>
+          </div>
+          <p class="hint">스페이스바로 시작/일시정지</p>
+        </div>
+      </section>
+
+      <!-- 산 화면 -->
+      <section id="view-mountain" class="view hidden" data-view="mountain" aria-labelledby="mountain-heading">
+        <h2 id="mountain-heading" class="section-title">집중 산맥 등반</h2>
+        <div class="mountain-card">
+          <p id="mountain-name" class="mountain-name">관악산</p>
+          <p id="mountain-progress-text" class="mountain-progress-text">0m / 632m</p>
+          <svg id="mountain-svg" class="mountain-svg" viewBox="0 0 400 220" aria-hidden="true">
+            <polygon class="mountain-shape" points="0,220 90,60 150,140 220,20 300,120 400,220" />
+            <circle id="climber" class="climber" cx="0" cy="220" r="9" />
+          </svg>
+          <div class="mountain-meta">
+            <span id="season-index">1 / 6 산</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 도감/통계 화면 -->
+      <section id="view-stats" class="view hidden" data-view="stats" aria-labelledby="stats-heading">
+        <h2 id="stats-heading" class="section-title">통계 &amp; 스티커 도감</h2>
+
+        <div class="stats-card">
+          <div class="stats-row">
+            <div class="stat">
+              <span id="stat-today" class="stat-value">0</span>
+              <span class="stat-label">오늘 완료</span>
+            </div>
+            <div class="stat">
+              <span id="stat-streak" class="stat-value">0</span>
+              <span class="stat-label">연속 공부일</span>
+            </div>
+            <div class="stat">
+              <span id="stat-total" class="stat-value">0</span>
+              <span class="stat-label">누적 뽀모</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="week-chart" class="week-chart" viewBox="0 0 280 120" aria-label="최근 7일 완료 뽀모도로 막대그래프" role="img"></svg>
+          </div>
+        </div>
+
+        <div class="sticker-book">
+          <h3 class="sticker-heading">스티커 도감</h3>
+          <div id="sticker-grid" class="sticker-grid"></div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="sticker-heading">설정</h3>
+          <div class="settings-row">
+            <label for="setting-focus">집중 시간 (분)</label>
+            <input id="setting-focus" type="number" min="5" max="90" step="1" />
+          </div>
+          <div class="settings-row">
+            <label for="setting-short">짧은 휴식 (분)</label>
+            <input id="setting-short" type="number" min="5" max="90" step="1" />
+          </div>
+          <div class="settings-row">
+            <label for="setting-long">긴 휴식 (분)</label>
+            <input id="setting-long" type="number" min="5" max="90" step="1" />
+          </div>
+          <div class="settings-row">
+            <label for="setting-api-key">Gemini API 키</label>
+            <input id="setting-api-key" type="password" autocomplete="off" placeholder="선택 사항" />
+          </div>
+          <p class="hint">API 키는 브라우저에만 저장되며 공유하면 안 됩니다.</p>
+          <button id="btn-save-settings" class="btn btn-primary" type="button">저장</button>
+          <button id="btn-notif-permission" class="btn btn-secondary" type="button">알림 권한 요청</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="화면 전환">
+      <button class="tab-btn active" data-target="timer" type="button" aria-current="page">
+        <span aria-hidden="true">⏱️</span><span>타이머</span>
+      </button>
+      <button class="tab-btn" data-target="mountain" type="button">
+        <span aria-hidden="true">⛰️</span><span>산</span>
+      </button>
+      <button class="tab-btn" data-target="stats" type="button">
+        <span aria-hidden="true">🏅</span><span>도감·통계</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-root" class="modal-root hidden" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
